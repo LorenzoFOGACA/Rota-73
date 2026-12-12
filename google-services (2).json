@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "923551560826",
+    "project_id": "rota-73-70fe8",
+    "storage_bucket": "rota-73-70fe8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:923551560826:android:99eb7fbf2814a036f537c3",
+        "android_client_info": {
+          "package_name": "com.rota73.comandas"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCGkOaM9jdF4fb-e2wyQP4iwjIQp6NmHJ4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
