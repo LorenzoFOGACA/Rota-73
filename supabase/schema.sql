@@ -32,25 +32,26 @@ create table if not exists public.adicionais (
 
 create index if not exists adicionais_ativos_idx on public.adicionais (ativo, categoria, ordem);
 
--- Somente o e-mail do proprietário pode usar o app.
--- Antes de executar, substitua EMAIL_DO_PROPRIETARIO_AQUI pelo e-mail
--- exato da conta criada em Authentication > Users.
+-- MODO SEM LOGIN (papel anon): qualquer pessoa com a URL e a chave pública
+-- poderá ler e alterar os registros permitidos abaixo. Isso NÃO restringe ao dono.
+-- RLS continua ativo, mas as políticas são públicas para viabilizar o app sem autenticação.
 alter table public.itens enable row level security;
 alter table public.adicionais enable row level security;
 
-grant usage on schema public to authenticated;
-grant select, insert, update, delete on public.itens to authenticated;
-grant select on public.adicionais to authenticated;
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.itens to anon, authenticated;
+grant select on public.adicionais to anon, authenticated;
 
 drop policy if exists "Acesso autenticado aos itens" on public.itens;
-create policy "Acesso autenticado aos itens"
-    on public.itens for all to authenticated
-    using ((auth.jwt() ->> 'email') = 'EMAIL_DO_PROPRIETARIO_AQUI')
-    with check ((auth.jwt() ->> 'email') = 'EMAIL_DO_PROPRIETARIO_AQUI');
-
 drop policy if exists "Leitura autenticada dos adicionais" on public.adicionais;
-create policy "Leitura autenticada dos adicionais"
-    on public.adicionais for select to authenticated
-    using ((auth.jwt() ->> 'email') = 'EMAIL_DO_PROPRIETARIO_AQUI');
+drop policy if exists "Acesso público aos itens sem login" on public.itens;
+drop policy if exists "Leitura pública dos adicionais sem login" on public.adicionais;
 
--- Não há política para anon: chamadas sem login não recebem acesso às tabelas.
+create policy "Acesso público aos itens sem login"
+    on public.itens for all to anon, authenticated
+    using (true)
+    with check (true);
+
+create policy "Leitura pública dos adicionais sem login"
+    on public.adicionais for select to anon, authenticated
+    using (true);
