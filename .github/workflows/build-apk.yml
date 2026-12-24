@@ -15,6 +15,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
+      - name: Montar projeto Android
+        run: |
+          mkdir -p app/src/main/java/com/rota73/comandas
+          mkdir -p app/src/main
+          cp MainActivity.kt Menu.kt SupabaseRepository.kt app/src/main/java/com/rota73/comandas/
+          cp AndroidManifest.xml app/src/main/
+          cp app-build.gradle.kts app/build.gradle.kts
       - name: Configurar credenciais Supabase
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
